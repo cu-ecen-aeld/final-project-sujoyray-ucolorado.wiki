@@ -8,8 +8,8 @@ The storage controller will use the TI AM1808 controller, and the data will be s
 ## Hardware:
 
 In this project, Embest SBC8018 fitted with TI AM1808 will be used. The TI AM1808 chip will serve as the core of the storage controller. 
-It has a high-performance ARM926EJ-S core with a clock speed of up to 375 MHz and a built-in SATA controller. The TI AM1808 controller  
-will interface with a SATA transceiver chip to communicate with the SATA drive, as well as with an Ethernet controller chip to interface 
+It has a high-performance ARM926EJ-S core with a clock speed of up to 375 MHz and a built-in SATA controller. The TI AM1808 controller will 
+interface with a SATA transceiver chip to communicate with the SATA drive, as well as with an Ethernet controller chip to interface 
 with Azure Blob Storage.
 
 
