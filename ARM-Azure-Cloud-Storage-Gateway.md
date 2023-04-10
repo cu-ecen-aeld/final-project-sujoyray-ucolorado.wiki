@@ -8,7 +8,7 @@ The storage controller will use the TI AM1808 controller, and the data will be s
 ## Hardware:
 
 In this project, Embest SBC8018 fitted with TI AM1808 will be used. The TI AM1808 chip will serve as the core of the storage controller. 
-It has a high-performance ARM926EJ-S core with a clock speed of up to 375 MHz and a built-in SATA controller. The TI AM1808 controler 
+It has a high-performance ARM926EJ-S core with a clock speed of up to 375 MHz and a built-in SATA controller. The TI AM1808 controller  
 will interface with a SATA transceiver chip to communicate with the SATA drive, as well as with an Ethernet controller chip to interface 
 with Azure Blob Storage.
 
@@ -29,7 +29,7 @@ After porting the changes into latest Kernel and Uboot, the support for the plat
 
 The linux kernel will be configured to enable the SATA interface in order to communicate with the 
 SATA drive. The Ethernet interface will be configured to connect with Azure Blob Storage. The REST interface will be used to 
-synchornize the data with the Azure storage blob.
+synchronize the data with the Azure storage blob.
 
 
 ## Cloud Connectivity:
@@ -41,14 +41,53 @@ access the data stored in the SATA drive by accessing the storage container in A
 ## Security:
 
 To ensure the security of the data stored on the SATA drive and in Azure Blob Storage, encryption and 
-access control mechanisms will be enbaled. Microsoft Azure supports various industry-standard encryption algorithms, 
+access control mechanisms will be enabled. Microsoft Azure supports various industry-standard encryption algorithms, 
 role-based access control (RBAC), Shared Access Signatures (SAS) tokens etc. SAS provide time-limited access to resources 
-in Azure Blob Storage. One or more of these security featuires will be enabled to ensure the safety of user data.
+in Azure Blob Storage. One or more of these security features will be enabled to ensure the safety of user data.
 
-## System block diagram:
+## System stack overview:
+
+The embedded software stack as shown below will be broken down into following layers:
+1. Application layer.
+2. Linux Kernel and BSP layer. 
+3. UBOOT - the bootloader.
+
+### U-BOOT
+
+The U-BOOT layer is responsible booting the system. After Power-on reset, the on-chip BOOT-ROM will copy the Secondary Program Loader (SPL)
+into internal RAM. This module is responsible for initializing the DDR. After that, it will copy the UBOOT code from NAND flash into 
+DDR. U-BOOT is responsible for further system initialization such as clocks, GPIO etc. It is then waits for user input for a pre-defined
+amount of time. If the timeout is reached and no user input is available, it then boots the Linux kernel.
+
+
+### Linux Kernel
+
+It is the heart of Azure storage gateway. It provides the necessary driver support to connect to SATA driver. It also provides the 
+networking stack, which will be used to connect to Azure blob storage. It also provides various services such as timer, UART, GPIO (for LED)
+etc.
+
+
+### Application Layer
+
+The heart of the application layer is Busybox. It provides the Shell interface, which will be heavily used during the project. The
+Drive State monitoring Module will monitor if any data is written on the SATA drive. As soon as any data is written, it will call 
+Azure Authentication and Connectivity Module and Rest interface to synchronize the data with the cloud.
+ 
+![SystemStackOverview](./image/003-SoftwareStack.PNG)
 
 ## System Data flow:
 
+Below are the steps for system data flow:
+
+1. User writes the data into SATA drive using various file system utilities.
+2. Disk monitoring layer detects data change in drive. It calls Azure Azure Connectivity and authentication module.
+3. Azure Connectivity and authentication module connects to Azure Blob storage. After successful connection, it calls Data Synchronization Module.
+4. The Data Synchronization Module over REST interface is responsible for copying the data from hard drive to cloud.
+
+
+![SystemDataFlow](./image/004-CloudData.PNG)
+
+** Image source for cloud: It was provided by Microsoft PowerPoint online image search
 ## Practical usage:
 
 The embedded storage controller can be used in a variety of applications, including data logging, industrial automation, 
@@ -60,7 +99,7 @@ modeling on the data stored in Azure Blob Storage.
 
 # Target Build System
 
-In this project Yocto based build system will be used. The motovation for using Yocto are as follows:
+In this project Yocto based build system will be used. The motivation for using Yocto are as follows:
 
 1. Yocto is a free and open-source project that provides a set of tools and templates for creating custom Linux distributions for 
 embedded systems. 
@@ -68,12 +107,13 @@ embedded systems.
 2. It allows developers to build a customized Linux distribution specific to their hardware and software requirements. 
 
 3. The Yocto Project provides a collection of tools for building, configuring, and managing embedded Linux systems, including a 
-build systembased on the OpenEmbedded project, a Linux kernel configuration tool, and a package management system. 
+build system based on the OpenEmbedded project, a Linux kernel configuration tool, and a package management system. 
 
 4. It provides the ability to create a reproducible build environment. 
 
 5. The Yocto Project also provides a large number of pre-built packages and software components, making it easier for developers to add 
-functionality to their custom Linux distribution. 
+functionality to their custom Linux distribution.
+
 
 
 
@@ -116,13 +156,14 @@ for Embest SBC8018 will be added under the same framework.
 
 # Open Source Projects Used
 
-Below are the list of Open source componennts, which will be used to build the solution.
+Below is the list of Open-source components, which will be used to build the solution.
 
-1. In this project, Linux Kernel, UBOOT and Yocto build environment are the open source components.
-2. The defconfig and devicetree files of TI's Omap-l138 development kit will be customized to add the necessary supoport for SBC8018. 
+1. In this project, Linux Kernel, UBOOT and Yocto build environment are the open-source components.
+2. The defconfig and device-tree files of TI's Omap-l138 development kit will be customized to add the necessary support for SBC8018. 
 3. The poky layer, meta-arm (https://git.yoctoproject.org/meta-arm/) and meta-ti( https://github.com/YoeDistro/meta-ti) layers will be 
 customized to add the build system support for the solution.
-4. The scripts / commands provided by Microsoft Azure will be studied and customized to enable the solotion. 
+4. The scripts / commands provided by Microsoft Azure will be studied and customized to enable the solution.
+
 
 
 # Previously Discussed Content
@@ -135,10 +176,10 @@ Below are the list of **previously discussed** content, which will be used to bu
 
 # New Content
 
-Below are the list of **new** contents, which will be used to build the solution: 
+Below is the list of **new** contents, which will be used to build the solution: 
 1. Add a custom board in Linux, UBOOT and Yocto build systems.
 2. Add, configure and troubleshoot SATA drive interface while interfacing with an embedded controller.
-3. Add, configure and troubleshoot etherner controller interface to enable networking support.
+3. Add, configure and troubleshoot Ethernet controller interface to enable networking support.
 4. Explore Microsoft Azure Blob storage interface and configure the same so that the SBC8018 can communicate with Azure storage.  
 
 
@@ -161,11 +202,11 @@ necessary script / code to support the Azure cloud connectivity.
 
 ## Team project members:
 
-While group projects are beneficial and highly encouraged, I have decided to complete the final project solo. This decision has several 
-advantages for distance students, like me. Firstly, it allows me to work at my own pace and schedule without having to coordinate 
-with other group members. This can be especially helpful as I have a full-time job and other family commitments. Secondly, sharing the
-hardware with other fellow students can be challenging as I am using a different hardware than what is listed as supported / recommended
-hardware for the course.
+While group projects are beneficial and highly encouraged, I have decided to complete the final project without any partner. 
+This decision has several advantages for distance students, like me. Firstly, it allows me to work at my own pace and schedule without 
+having to coordinate with other group members. This can be especially helpful as I have a full-time job and other family commitments. 
+Secondly, sharing the hardware with other fellow students can be challenging as I am using a different hardware than what is listed 
+as supported / recommended hardware for the course.
 
 
 # Schedule Page
