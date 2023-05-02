@@ -213,6 +213,6 @@ as supported / recommended hardware for the course.
 
 The schedule page can be found [here](https://github.com/users/sujoyray-ucolorado/projects/1/views/1)
 
-# Final project demo
+# Student Video Demos
 Please follow the link for final project demo: https://github.com/cu-ecen-aeld/final-project-sujoyray-ucolorado/wiki/SujoyRay-Final-Project-Video
 
