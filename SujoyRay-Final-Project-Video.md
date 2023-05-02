@@ -3,7 +3,7 @@ Welcome to the ARM-Azure Cloud Storage Gateway project demo. This project aims t
 
 The project uses the Yocto-based build system to program the TI AM1808 and supports Linux 5.10 and Uboot. The project also implements various security measures such as encryption, role-based access control, and Shared Access Signatures tokens to ensure the safety of user data.
 
-In this demo, we will showcase the cloud connectivity using an embedded storage controller. You will see how users can access their data stored in the SATA drive from anywhere via the internet, and how the data is securely synchronized with Azure Blob Storage. We hope you enjoy the demo and see the potential of this project in enabling secure and convenient data storage and access.
+In this demo, I will showcase the cloud connectivity using an embedded storage controller. You will see how users can access their data stored in the SATA drive from anywhere via the internet, and how the data is securely synchronized with Azure Blob Storage. We hope you enjoy the demo and see the potential of this project in enabling secure and convenient data storage and access.
 
 In the page, I have added a short demo video. For a detailed video, please follow the link: https://user-images.githubusercontent.com/111943882/235355265-93f321fa-97fc-4f9b-8c9d-72c79401cb62.mp4
 
@@ -23,4 +23,7 @@ The video will talk about
 1) This is the first time I have created an Yocto build from scratch. So, this has been a good learning experience.
 2) Interfacing an embedded controller with Azure cloud was also a great experience.
 
- 
+# Project demo video
+
+https://user-images.githubusercontent.com/111943882/235607295-f6f895a5-0562-49c6-9440-ac6cd491e560.mp4
+
