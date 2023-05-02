@@ -86,7 +86,7 @@ Below are the steps for system data flow:
 
 ## Update after the implementation
 
-Please note item 2) has been implemented using inotifywait tool. Also, items 3) and 4) have been implemented using CURL and. These applications are invoked from a custom bash script. At the time of initial write-up it was not clear how to implemented it. So, it was written in that way. In the absence of these industry standard tools, the information above still holds good.
+Please note item 2) has been implemented using **inotifywait** tool. Also, items 3) and 4) have been implemented using **CURL**. These applications are invoked from a custom bash script. At the time of initial write-up it was not clear how to implemented it. So, it was written in that way. In the absence of these industry standard tools, the information above still holds good.
 
 
 ![SystemDataFlow](./image/004-CloudData.PNG)
