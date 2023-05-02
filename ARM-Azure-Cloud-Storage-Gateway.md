@@ -82,7 +82,7 @@ Below are the steps for system data flow:
 1. User writes the data into SATA drive using various file system utilities.
 2. Disk monitoring layer detects data change in drive. It calls Azure Azure Connectivity and authentication module.
 3. Azure Connectivity and authentication module connects to Azure Blob storage. After successful connection, it calls Data Synchronization Module.
-4. The Data Synchronization Module over REST interface is responsible for copying the data from hard drive to cloud.
+4. The Data Synchronization Module over REST interface is responsible for copying the data from hard drive to cloud. The Data Synchronization module is implemented using CURL and custom bash script.
 
 
 ![SystemDataFlow](./image/004-CloudData.PNG)
