@@ -5,6 +5,8 @@ The project uses the Yocto-based build system to program the TI AM1808 and suppo
 
 In this demo, we will showcase the cloud connectivity using an embedded storage controller. You will see how users can access their data stored in the SATA drive from anywhere via the internet, and how the data is securely synchronized with Azure Blob Storage. We hope you enjoy the demo and see the potential of this project in enabling secure and convenient data storage and access.
 
+In the page, I have added a short demo video. For a detailed video, please follow the link: https://user-images.githubusercontent.com/111943882/235355265-93f321fa-97fc-4f9b-8c9d-72c79401cb62.mp4
+
 # Video outline
 The video will talk about 
 1) Source code organization
